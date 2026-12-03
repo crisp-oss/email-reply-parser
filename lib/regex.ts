@@ -196,37 +196,37 @@ const SIGNATURE_PATTERNS: RegExp[] = [
   /^________________________________$/, // Separator
 
   // EN
-  /^Sent from (?:\s*.+)$/, // en
-  /^Get Outlook for (?:\s*.+).*/m, // en
+  /^Sent from .+$/, // en
+  /^Get Outlook for .+/m, // en
   /^Cheers,?!?$/mi, // en
   /^Best wishes,?!?$/mi, // en
   /^\w{0,20}\s?(\sand\s)?Regards,?!?！?$/mi, //en
 
   // DE
-  /^Von (?:\s*.+) gesendet$/, // de
-  /^Gesendet von (?:\s*.+) für (?:\s*.+)$/, // de
+  /^Von .+ gesendet$/, // de
+  /^Gesendet von (?=.*$).+ für .+$/, // de (the lookahead rejects multi-line input once, before trying each "für")
 
   // DA
-  /^Sendt fra (?:\s*.+)$/, // da
+  /^Sendt fra .+$/, // da
 
   // FR
-  /^Envoyé depuis (?:\s*.+)$/, //fr
-  /^Envoyé de mon (?:\s*.+)$/, // fr - e.g. Envoyé de mon iPhone
-  /^Envoyé à partir de (?:\s*.+)$/, //fr
-  /^Télécharger Outlook pour (?:\s*.+).*/m, // fr
+  /^Envoyé depuis .+$/, //fr
+  /^Envoyé de mon .+$/, // fr - e.g. Envoyé de mon iPhone
+  /^Envoyé à partir de .+$/, //fr
+  /^Télécharger Outlook pour .+/m, // fr
   /^Bien . vous,?!?$/mi, // fr
   /^\w{0,20}\s?cordialement,?!?$/mi, // fr
   /^Bonne (journ.e|soir.e)!?$/mi, // fr
 
   // ES
-  /^Enviado desde (?:\s*.+)$/, // es,
+  /^Enviado desde .+$/, // es,
 
   // IT
   nativeOpenKeyword("-*", "In\\sdata", "scritto:{0,1}", "\\s{0,1}-*"), // it,
 
   // NL
-  /^Verzonden vanaf (?:\s*.+)$/, // nl - e.g. Verzonden vanaf (Outlook voor Android<https://aka.ms/12345>|mijn iPad)
-  /^Verstuurd vanaf (?:\s*.+)$/  // nl - e.g. Verstuurd vanaf mijn iPad/iPhone
+  /^Verzonden vanaf .+$/, // nl - e.g. Verzonden vanaf (Outlook voor Android<https://aka.ms/12345>|mijn iPad)
+  /^Verstuurd vanaf .+$/  // nl - e.g. Verstuurd vanaf mijn iPad/iPhone
 ];
 /* eslint-enable max-len */
 

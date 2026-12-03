@@ -1060,16 +1060,61 @@ const NOT_HEADERS = [
   "2024년 1월 3일에 홍길동님이 작성한 문서:"
 ];
 
-// Inputs that open a header and never complete it, repeated on one line and on many lines
+const SAMPLE_SIGNATURES = [
+  "--",
+  "__",
+  "-- ",
+  "++",
+  "==",
+  "________________________________",
+  "Sent from my iPhone",
+  "Get Outlook for iOS",
+  "Cheers,",
+  "Best wishes,",
+  "Kind Regards,",
+  "Von meinem iPhone gesendet",
+  "Gesendet von Mail für Windows",
+  "Sendt fra min iPhone",
+  "Envoyé depuis mon iPhone",
+  "Envoyé de mon iPhone",
+  "Envoyé à partir de Outlook",
+  "Télécharger Outlook pour Android",
+  "Bien à vous,",
+  "Cordialement,",
+  "Bonne journée!",
+  "Enviado desde mi iPhone",
+  "In data 1 gen 2024, Mario Rossi <mario@example.it> ha scritto:",
+  "Verzonden vanaf mijn iPad",
+  "Verstuurd vanaf mijn iPhone"
+];
+
+// Inputs that open a header or signature and never complete it, repeated or as a long tail
 function hostile_inputs() {
+  const fillers = [" ", "x ", " für "];
   const units = new Set(["\n", " \n", "\n\n", " ", "x ", "- ", "<", "< ", "[", ": ", "12", "1234 "]);
+  const inputs = new Set();
 
   SAMPLE_HEADERS.forEach((header) => {
     [header.slice(0, 8), header.slice(0, 8) + "\n", header.slice(0, -1), header.slice(0, -1) + "\n",
       header.replace(/ /g, "\n")].forEach((unit) => units.add(unit));
   });
 
-  return [...units].map((unit) => unit.repeat(Math.ceil(32000 / unit.length)));
+  units.forEach((unit) => inputs.add(unit.repeat(Math.ceil(32000 / unit.length))));
+
+  // A fixed opening then a long tail stresses quantifiers placed right after it (the newline fails "$")
+  SAMPLE_HEADERS.concat(SAMPLE_SIGNATURES).forEach((sample) => {
+    const words = sample.split(" ");
+
+    for (let count = 1; count < Math.min(words.length, 5); count++) {
+      const opening = words.slice(0, count).join(" ");
+
+      fillers.forEach((filler) => {
+        inputs.add(opening + filler.repeat(Math.ceil(32000 / filler.length)) + "\n");
+      });
+    }
+  });
+
+  return [...inputs];
 }
 
 function elapsed(run) {
@@ -1101,6 +1146,15 @@ export function test_every_quote_header_pattern_has_a_sample(test) {
     };
 
     test.ok(SAMPLE_HEADERS.some(matches), `no sample for ${regex.source}`);
+  });
+
+  test.done();
+}
+
+export function test_every_signature_pattern_has_a_sample(test) {
+  // Hostile inputs are derived from samples, so a pattern without one would not be stressed
+  RegexList.signatureRegex.forEach((regex) => {
+    test.ok(SAMPLE_SIGNATURES.some((signature) => regex.test(signature)), `no sample for ${regex.source}`);
   });
 
   test.done();
