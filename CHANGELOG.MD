@@ -1,6 +1,11 @@
 Changelog
 =========
 
+## v3.0.1
+
+- Fix quadratic backtracking in signature regexes (e.g. `Von ` followed by many spaces).
+- Stress signature regexes with hostile inputs in tests.
+
 ## v3.0.0
 
 - Drop re2: all regexes are now ReDoS-safe on native `RegExp`.
