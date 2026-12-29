@@ -187,13 +187,19 @@ const QUOTE_HEADERS_PATTERNS: RegExp[] = [
   separatorHeader("原始邮件") // ------------------ 原始邮件 ------------------
 ];
 
+// These markers start quoted history even when the sender's signature is kept.
+const QUOTE_SEPARATORS: RegExp[] = [
+  /^________________________________$/, // Outlook
+  nativeOpenKeyword("-*", "In\\sdata", "scritto:{0,1}", "\\s{0,1}-*") // it
+];
+
 const SIGNATURE_PATTERNS: RegExp[] = [
+  ...QUOTE_SEPARATORS,
   /^\s*-{2,4}$/, // Separator
   /^\s*_{2,4}$/, // Separator
   /^-- $/, // Separator
   /^\+{2,4}$/, // Separator
   /^\={2,4}$/, // Separator
-  /^________________________________$/, // Separator
 
   // EN
   /^Sent from .+$/, // en
@@ -221,9 +227,6 @@ const SIGNATURE_PATTERNS: RegExp[] = [
   // ES
   /^Enviado desde .+$/, // es,
 
-  // IT
-  nativeOpenKeyword("-*", "In\\sdata", "scritto:{0,1}", "\\s{0,1}-*"), // it,
-
   // NL
   /^Verzonden vanaf .+$/, // nl - e.g. Verzonden vanaf (Outlook voor Android<https://aka.ms/12345>|mijn iPad)
   /^Verstuurd vanaf .+$/  // nl - e.g. Verstuurd vanaf mijn iPad/iPhone
@@ -239,6 +242,7 @@ const SIGNATURE_PATTERNS: RegExp[] = [
  */
 class RegexList {
   quoteHeadersRegex: RegExp[];
+  quoteSeparatorsRegex: RegExp[];
   signatureRegex: RegExp[];
 
   /**
@@ -246,6 +250,7 @@ class RegexList {
    */
   constructor() {
     this.quoteHeadersRegex = QUOTE_HEADERS_PATTERNS;
+    this.quoteSeparatorsRegex = QUOTE_SEPARATORS;
     this.signatureRegex = SIGNATURE_PATTERNS;
   }
 }

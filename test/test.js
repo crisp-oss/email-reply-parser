@@ -889,6 +889,39 @@ export function test_parseReply_with_signature(test) {
   test.done();
 }
 
+export function test_parseReply_keep_signature(test) {
+  const parser = new EmailReplyParser();
+  const reply = "Thanks!\n\nBest regards,\nJohn";
+  const text = reply + "\n\nOn Dec 16, 2024, Support <support@example.com> wrote:\n> Can we help?";
+
+  test.equal(parser.parseReply(text, { keepSignature: true }).trimEnd(), reply);
+  test.equal(parser.read(text, { keepSignature: true }).getVisibleText().trimEnd(), reply);
+  test.equal(parser.parseReply(text, { keepSignature: false }), "Thanks!\n");
+  test.equal(parser.parseReply(text), "Thanks!\n");
+
+  const signature = "Hello\n\n-- \nJohn\nSent from my iPhone";
+  test.equal(parser.parseReply(signature, { keepSignature: true }), signature);
+  test.done();
+}
+
+export function test_keep_signature_hides_outlook_history(test) {
+  const reply = "Thanks!\n\nBest regards,\nJohn";
+  const history = "________________________________\nFrom: Support <support@example.com>\n" +
+    "Sent: Monday\nTo: John\nSubject: Help\n\nCan we help?\n\nBest wishes,\nMary";
+  const text = (reply + "\n\n" + history).replace(/\n/g, "\r\n");
+
+  test.equal(new EmailReplyParser().parseReply(text, { keepSignature: true }).trimEnd(), reply);
+  test.done();
+}
+
+export function test_keep_signature_hides_italian_quote_header(test) {
+  const reply = "Grazie!\n\nSent from my iPhone";
+  const text = reply + "\n\nIn data 25 maggio Mario ha scritto:\n> Ciao";
+
+  test.equal(new EmailReplyParser().parseReply(text, { keepSignature: true }).trimEnd(), reply);
+  test.done();
+}
+
 export function test_parseReply_with_quote_header(test) {
   var emailContent = `Hi there,
 

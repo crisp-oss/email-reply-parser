@@ -26,6 +26,10 @@ const LEADING_NEWLINE_REGEX = /^\n/g;
 const CRLF_NEWLINE_REGEX = /\r\n/g;
 const NEWLINE_REGEX = /\n/g;
 
+export interface ParseOptions {
+  keepSignature?: boolean;
+}
+
 /**
  * EmailParser
  */
@@ -79,17 +83,21 @@ class EmailParser {
   /**
    * Parse an email
    */
-  parse(text: string) {
+  parse(text: string, options: ParseOptions = {}) {
     text = text.replace(CRLF_NEWLINE_REGEX, "\n");
     text = this.fixBrokenSignatures(text);
 
     let fragment = null;
 
     const lines = this.stringReverse(text).split("\n");
+    const boundaries = options.keepSignature
+      ? RegexList.quoteSeparatorsRegex
+      : RegexList.signatureRegex;
 
     lines.forEach((line) => {
       line = this.stringRTrim(line, "\n");
 
+      // Preserve whitespace in signature delimiters such as "-- " in either mode.
       if (!this.isSignature(line)) {
         line = this.stringLTrim(line);
       }
@@ -97,7 +105,7 @@ class EmailParser {
       if (fragment) {
         const last = fragment.lines[fragment.lines.length - 1];
 
-        if (this.isSignature(last)) {
+        if (this.isSignature(last, boundaries)) {
           fragment.isSignature = true;
           this.addFragment(fragment);
           fragment = null;
@@ -209,10 +217,10 @@ class EmailParser {
   /**
    * Check if the line is a signature
    */
-  isSignature(line) {
+  isSignature(line: string, patterns = RegexList.signatureRegex) {
     const text = this.stringReverse(line);
 
-    return RegexList.signatureRegex.some((regex) => {
+    return patterns.some((regex) => {
       return regex.test(text);
     });
   }

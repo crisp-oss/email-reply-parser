@@ -75,9 +75,14 @@ On Dec 16, 2024, at 12:47 PM, Support <support@example.com> wrote:
 
 const parser = new EmailReplyParser();
 
-console.log(parser.parseReply(emailContent));
+console.log(parser.parseReply(emailContent).trimEnd());
 // Output: "Hi there,\n\nI appreciate your help with this issue."
+
+console.log(parser.parseReply(emailContent, { keepSignature: true }).trimEnd());
+// Output: "Hi there,\n\nI appreciate your help with this issue.\n\nBest regards,\nJohn"
 ```
+
+By default, `parseReply()` and `read()` hide signatures. Pass `{ keepSignature: true }` as the second argument to treat sign-offs and signatures as part of the reply. Quoted history remains hidden, including Outlook messages below the underscore separator and Italian replies introduced by `In data … ha scritto:`.
 
 ## Contributing
 
