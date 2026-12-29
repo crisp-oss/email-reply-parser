@@ -1,0 +1,15 @@
+Fusce bibendum, quam hendrerit sagittis tempor, dui turpis tempus erat, pharetra sodales ante sem sit amet metus.
+Nulla malesuada, orci non vulputate lobortis, massa felis pharetra ex, convallis consectetur ex libero eget ante.
+Nam vel turpis posuere, rhoncus ligula in, venenatis orci. Duis interdum venenatis ex a rutrum.
+Duis ut libero eu lectus consequat consequat ut vel lorem. Vestibulum convallis lectus urna,
+et mollis ligula rutrum quis. Fusce sed odio id arcu varius aliquet nec nec nibh.
+
+----- Wiadomość oryginalna -----
+Od: "Jan Kowalski" <jan@example.pl>
+Data: czwartek, lipca 4, 2024 17:31
+Do: support@example.com
+Temat: Re: Zamówienie
+
+Dzień dobry,
+
+gdzie jest moje zamówienie?

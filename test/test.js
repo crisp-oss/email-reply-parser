@@ -629,6 +629,30 @@ export function test_email_original_message_french_dash(test) {
   test.done();
 }
 
+export function test_email_original_message_localized_dash(test) {
+  const languages = [
+    "german", "french_mail", "portuguese", "italian", "dutch", "swedish", "norwegian", "polish", "czech", "russian"
+  ];
+
+  languages.forEach((language) => {
+    let fragments = get_email(`email_${language}_dash_separator`).getFragments();
+
+    test.equal(COMMON_FIRST_FRAGMENT, fragments[0].toString().trim(), language);
+    test.equal(2, fragments.length, language);
+    test.equal(true, fragments[1].isQuoted(), language);
+  });
+
+  test.done();
+}
+
+export function test_email_original_message_dash_only(test) {
+  ["-----Original Message-----", "-----Mensagem original-----"].forEach((separator) => {
+    test.equal(separator, new EmailReplyParser().parseReply(separator));
+  });
+
+  test.done();
+}
+
 // Tricky test cases - edge cases and false positives
 
 export function test_tricky_on_false_positive(test) {
@@ -1039,7 +1063,24 @@ const SAMPLE_HEADERS = [
   "----- original message",
   "-------- Oprindelig besked --------",
   "-------- Message d'origine",
-  "-----Ursprüngliche Nachricht-----"
+  "-----Ursprüngliche Nachricht-----",
+  "-------- Original-Nachricht --------",
+  "----- Original Nachricht ----",
+  "-------- Originalnachricht --------",
+  "-------- Message original --------",
+  "----- Mail original -----",
+  "-----Mensagem original-----",
+  "----- Messaggio originale -----",
+  "-----Oorspronkelijk bericht-----",
+  "-----Ursprungligt meddelande-----",
+  "-------- Originalmeddelande --------",
+  "-------- Opprinnelig melding --------",
+  "------ Wiadomość oryginalna ------",
+  "-------- Oryginalna wiadomość --------",
+  "-----Původní zpráva-----",
+  "---------- Původní e-mail ----------",
+  "---------- Původní e\u2011mail ----------",
+  "-------- Исходное сообщение --------"
 ];
 
 // Body lines that look like quote headers but must stay visible
