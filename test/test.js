@@ -678,6 +678,24 @@ export function test_tricky_from_in_body(test) {
   test.done();
 }
 
+export function test_from_line_with_pipes_is_not_a_header(test) {
+  ["email_from_line_with_pipes", "email_from_line_with_pipes_german"].forEach((name) => {
+    const text = fs.readFileSync(`${__dirname}/fixtures/${name}.txt`, "utf-8");
+
+    test.equal(text, get_email(name).getVisibleText());
+  });
+
+  test.done();
+}
+
+export function test_from_header_with_pipe_in_name(test) {
+  const email = get_email("email_from_header_with_pipe_in_name");
+
+  test.equal("Thanks, that works.", email.getVisibleText().trim());
+
+  test.done();
+}
+
 export function test_tricky_mixed_languages(test) {
   let email = get_email("email_tricky_5_mixed_languages");
   

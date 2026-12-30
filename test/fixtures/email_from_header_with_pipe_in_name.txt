@@ -1,0 +1,6 @@
+Thanks, that works.
+
+From: Acme | Support <support@example.com>
+Subject: Your booking
+
+Hello Anna, the date is changed.

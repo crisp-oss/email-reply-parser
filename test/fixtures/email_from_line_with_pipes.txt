@@ -1,0 +1,9 @@
+Hello,
+
+Here is my booking:
+
+From: Paris | To: London | 2 adults
+
+Is it possible to change the date?
+
+Anna
