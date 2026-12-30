@@ -1,0 +1,15 @@
+Fusce bibendum, quam hendrerit sagittis tempor, dui turpis tempus erat, pharetra sodales ante sem sit amet metus.
+Nulla malesuada, orci non vulputate lobortis, massa felis pharetra ex, convallis consectetur ex libero eget ante.
+Nam vel turpis posuere, rhoncus ligula in, venenatis orci. Duis interdum venenatis ex a rutrum.
+Duis ut libero eu lectus consequat consequat ut vel lorem. Vestibulum convallis lectus urna,
+et mollis ligula rutrum quis. Fusce sed odio id arcu varius aliquet nec nec nibh.
+
+-------- Opprinnelig melding --------
+Fra: Ola Nordmann <ola@example.no>
+Dato: 04.07.2024 20:40 (GMT+01:00)
+Til: support@example.com
+Emne: Re: Bestilling
+
+God morgen,
+
+hvor er bestillingen min?

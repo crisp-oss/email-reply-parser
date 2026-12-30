@@ -45,7 +45,6 @@ const KNOWN_GAPS = [
   "talon/link_breaks_quotation_markers_sequence_2",
   "talon/link_closed_with_quotation_marker_on_new_line",
   "talon/norwegian_from_line",
-  "talon/original_message_indicator_3",
   "talon/original_message_indicator_5",
   "talon/pattern_on_date_polymail",
   "talon/pattern_on_date_somebody_sent",

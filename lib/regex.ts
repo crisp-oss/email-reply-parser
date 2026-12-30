@@ -123,7 +123,7 @@ function nativeTrailingKeyword(
  * "-----TITLE-----" separator headers, optionally bold (trailing dashes are optional)
  */
 function separatorHeader(title: string): RegExp {
-  return new RegExp(`^\\*?-{1,30} ?${title} ?-{0,30}\\*?$`, "i");
+  return new RegExp(`^(\\*?-{1,30} ?${title} ?-{0,30}\\*?)$`, "i");
 }
 
 /* eslint-disable max-len */
@@ -183,6 +183,16 @@ const QUOTE_HEADERS_PATTERNS: RegExp[] = [
   separatorHeader("Message d'origine"), // -------- Message d'origine --------
   separatorHeader("Mensaje original"), // -----Mensaje original-----
   separatorHeader("Ursprüngliche Nachricht"), // -----Ursprüngliche Nachricht-----
+  separatorHeader("Original[- ]?Nachricht"), // -------- Original-Nachricht --------
+  separatorHeader("(?:Message|Mail) original"), // -------- Message original -------- OR ----- Mail original -----
+  separatorHeader("Mensagem original"), // -----Mensagem original-----
+  separatorHeader("Messaggio originale"), // -----Messaggio originale-----
+  separatorHeader("Oorspronkelijk bericht"), // -----Oorspronkelijk bericht-----
+  separatorHeader("(?:Ursprungligt |Original)meddelande"), // -----Ursprungligt meddelande----- OR -------- Originalmeddelande --------
+  separatorHeader("Opprinnelig melding"), // -------- Opprinnelig melding --------
+  separatorHeader("(?:Wiadomość oryginalna|Oryginalna wiadomość)"), // ------ Wiadomość oryginalna ------ OR -------- Oryginalna wiadomość --------
+  separatorHeader("Původní (?:zpráva|e[-\\u2011]mail)"), // -----Původní zpráva----- OR ---------- Původní e-mail ---------- (Seznam, may use a non-breaking hyphen)
+  separatorHeader("Исходное сообщение"), // -------- Исходное сообщение --------
   separatorHeader("Reply Message"), // ----- Reply message -----
   separatorHeader("原始邮件") // ------------------ 原始邮件 ------------------
 ];
