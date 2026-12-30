@@ -1,6 +1,12 @@
 Changelog
 =========
 
+## v3.0.2
+
+- Detect "Original Message" separators in German, French, Portuguese, Italian, Dutch, Swedish, Norwegian, Polish, Czech and Russian, by @Claniel.
+- Fix an error thrown on emails only holding such a separator line, by @Claniel.
+- Do not read a `From:` or `Von:` line with pipes as a quote header, by @subhashhhhhh.
+
 ## v3.0.1
 
 - Fix quadratic backtracking in signature regexes (e.g. `Von ` followed by many spaces).
