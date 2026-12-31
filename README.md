@@ -79,6 +79,21 @@ console.log(parser.parseReply(emailContent));
 // Output: "Hi there,\n\nI appreciate your help with this issue."
 ```
 
+### Keep the signature in a top-posted reply
+
+When the sender writes above the quoted message, keep all fragments up to the first quote. If there is no quote, this keeps the entire message.
+
+```ts
+import EmailReplyParser from "email-reply-parser";
+
+const parser = new EmailReplyParser();
+const fragments = parser.read(text).getFragments();
+const end = fragments.findIndex((fragment) => fragment.isQuoted());
+const reply = fragments.slice(0, end === -1 ? fragments.length : end).join("\n");
+```
+
+This skips inline replies after the first quote. Some history can still appear in the reply if the parser misses a quote boundary, as in [email_9.txt](test/fixtures/email_9.txt) and [email_sent_from.txt](test/fixtures/email_sent_from.txt).
+
 ## Contributing
 
 Feel free to fork this project and submit fixes. We may adapt your code to fit the codebase.

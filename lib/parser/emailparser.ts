@@ -90,7 +90,7 @@ class EmailParser {
     lines.forEach((line) => {
       line = this.stringRTrim(line, "\n");
 
-      if (!this.isSignature(line)) {
+      if (!this.isSignature(line) && !this.isQuoteSeparator(line)) {
         line = this.stringLTrim(line);
       }
 
@@ -101,7 +101,7 @@ class EmailParser {
           fragment.isSignature = true;
           this.addFragment(fragment);
           fragment = null;
-        } else if (line === "" && this.isQuoteHeader(last)) {
+        } else if (this.isQuoteSeparator(last) || (line === "" && this.isQuoteHeader(last))) {
           fragment.isQuoted = true;
           this.addFragment(fragment);
           fragment = null;
@@ -204,6 +204,17 @@ class EmailParser {
     });
 
     return hasHeader;
+  }
+
+  /**
+   * Check for a quote boundary that does not require a blank line
+   */
+  private isQuoteSeparator(line: string) {
+    const text = this.stringReverse(line);
+
+    return RegexList.quoteSeparatorsRegex.some((regex) => {
+      return regex.test(text);
+    });
   }
 
   /**
