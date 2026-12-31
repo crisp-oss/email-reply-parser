@@ -1119,13 +1119,32 @@ const NOT_HEADERS = [
   "2024년 1월 3일에 홍길동님이 작성한 문서:"
 ];
 
+const QUOTE_SEPARATORS = [
+  "________________________________",
+  "In data 1 gen 2024, Mario Rossi <mario@example.it> ha scritto:"
+];
+
+export function test_quote_separators_without_a_preceding_blank_line(test) {
+  QUOTE_SEPARATORS.forEach((separator) => {
+    const history = separator + "\nPrevious message";
+    const email = new EmailReplyParser().read("Reply\n" + history);
+    const fragment = email.getFragments()[1];
+
+    test.equal(email.getVisibleText(), "Reply");
+    test.ok(fragment.isQuoted());
+    test.ok(!fragment.isSignature());
+    test.equal(email.getQuotedText(), history);
+  });
+
+  test.done();
+}
+
 const SAMPLE_SIGNATURES = [
   "--",
   "__",
   "-- ",
   "++",
   "==",
-  "________________________________",
   "Sent from my iPhone",
   "Get Outlook for iOS",
   "Cheers,",
@@ -1142,7 +1161,6 @@ const SAMPLE_SIGNATURES = [
   "Cordialement,",
   "Bonne journée!",
   "Enviado desde mi iPhone",
-  "In data 1 gen 2024, Mario Rossi <mario@example.it> ha scritto:",
   "Verzonden vanaf mijn iPad",
   "Verstuurd vanaf mijn iPhone"
 ];
@@ -1161,7 +1179,7 @@ function hostile_inputs() {
   units.forEach((unit) => inputs.add(unit.repeat(Math.ceil(32000 / unit.length))));
 
   // A fixed opening then a long tail stresses quantifiers placed right after it (the newline fails "$")
-  SAMPLE_HEADERS.concat(SAMPLE_SIGNATURES).forEach((sample) => {
+  SAMPLE_HEADERS.concat(SAMPLE_SIGNATURES, QUOTE_SEPARATORS).forEach((sample) => {
     const words = sample.split(" ");
 
     for (let count = 1; count < Math.min(words.length, 5); count++) {
@@ -1236,7 +1254,7 @@ export function test_patterns_stay_linear_on_hostile_input(test) {
   const inputs = hostile_inputs();
   const context = vm.createContext({});
 
-  RegexList.quoteHeadersRegex.concat(RegexList.signatureRegex).forEach((regex) => {
+  RegexList.quoteHeadersRegex.concat(RegexList.signatureRegex, RegexList.quoteSeparatorsRegex).forEach((regex) => {
     const worst = Math.max(...inputs.map((text) => {
       Object.assign(context, { source: regex.source, flags: regex.flags, text });
 
