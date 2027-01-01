@@ -1147,6 +1147,19 @@ const SAMPLE_SIGNATURES = [
   "Verstuurd vanaf mijn iPhone"
 ];
 
+export function test_dollar_signs_in_wrapped_quote_header(test) {
+  // $', $& and $` have a special meaning in a replacement string
+  ["A$'s Shop", "A$&B Shop", "A$`B Shop", "Cash$$ Shop"].forEach((name) => {
+    const header = `On Tue, Jan 2, 2024 at 10:00 AM ${name}\n<shop@example.com> wrote:`;
+    const fragments = new EmailReplyParser().read(`Yes, 3pm works.\n\n${header}\n\n> Is 3pm OK?\n`).getFragments();
+
+    test.equal("Yes, 3pm works.", fragments[0].toString().trim(), name);
+    test.equal(`${header.replace("\n", " ")}\n\n> Is 3pm OK?`, fragments.slice(1).join("\n").trim(), name);
+  });
+
+  test.done();
+}
+
 // Inputs that open a header or signature and never complete it, repeated or as a long tail
 function hostile_inputs() {
   const fillers = [" ", "x ", " für "];

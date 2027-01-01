@@ -150,7 +150,10 @@ class EmailParser {
           matchGroup
         ] = matches;
 
-        newText = newText.replace(matchGroup, matchGroup.replace(NEWLINE_REGEX, " "));
+        // Use a function, as "$&" in a sender name is special in a replacement string
+        newText = newText.replace(matchGroup, () => {
+          return matchGroup.replace(NEWLINE_REGEX, " ");
+        });
       }
     });
 
