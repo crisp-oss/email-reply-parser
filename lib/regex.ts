@@ -233,10 +233,20 @@ const SIGNATURE_PATTERNS: RegExp[] = [
 
   // IT
   nativeOpenKeyword("-*", "In\\sdata", "scritto:{0,1}", "\\s{0,1}-*"), // it,
+  /^Inviato da(?:l mio)? (?:iPhone|iPad)$/, // it
 
   // NL
   /^Verzonden vanaf .+$/, // nl - e.g. Verzonden vanaf (Outlook voor Android<https://aka.ms/12345>|mijn iPad)
-  /^Verstuurd vanaf .+$/  // nl - e.g. Verstuurd vanaf mijn iPad/iPhone
+  /^Verstuurd vanaf .+$/, // nl - e.g. Verstuurd vanaf mijn iPad/iPhone
+
+  // PL
+  /^Wysłane z (?:iPhone['’]a|iPada)$/, // pl
+
+  // PT
+  /^Enviad[oa] do meu (?:iPhone|iPad)$/, // pt
+
+  // SV
+  /^Skickat från min (?:iPhone|iPad)$/  // sv
 ];
 /* eslint-enable max-len */
 
