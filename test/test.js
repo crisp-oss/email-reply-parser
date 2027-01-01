@@ -1144,8 +1144,42 @@ const SAMPLE_SIGNATURES = [
   "Enviado desde mi iPhone",
   "In data 1 gen 2024, Mario Rossi <mario@example.it> ha scritto:",
   "Verzonden vanaf mijn iPad",
-  "Verstuurd vanaf mijn iPhone"
+  "Verstuurd vanaf mijn iPhone",
+  "Enviado do meu iPhone",
+  "Inviato da iPhone",
+  "Skickat från min iPhone",
+  "Wysłane z iPhone'a"
 ];
+
+export function test_mobile_signatures_in_more_languages(test) {
+  [
+    ["Sim, às 15h está ótimo.", "Enviado do meu iPhone"],
+    ["Sim, às 15h está ótimo.", "Enviada do meu iPad"],
+    ["Sì, alle 15 va bene.", "Inviato da iPhone"],
+    ["Sì, alle 15 va bene.", "Inviato dal mio iPad"],
+    ["Ja, klockan 15 fungerar.", "Skickat från min iPhone"],
+    ["Tak, 15:00 pasuje.", "Wysłane z iPhone'a"],
+    ["Tak, 15:00 pasuje.", "Wysłane z iPhone’a"]
+  ].forEach(([reply, signature]) => {
+    test.equal(reply, new EmailReplyParser().read(`${reply}\n\n${signature}\n`).getVisibleText().trim(), signature);
+  });
+
+  // Ordinary sentences that start with the same words are kept
+  [
+    "Enviado do meu e-mail pessoal o contrato assinado.\nPode confirmar até sexta?",
+    "Enviado do meu iPhone antigo, por isso sem anexo.",
+    "Inviato da Mario ieri sera, lo trovi in allegato.",
+    "Inviato dal mio collega ieri: il contratto.",
+    "Skickat från min sida, väntar på ditt svar.",
+    "Wysłane z magazynu wczoraj."
+  ].forEach((sentence) => {
+    const reply = `OK,\n${sentence}\n\nAnna`;
+
+    test.equal(reply, new EmailReplyParser().read(`${reply}\n`).getVisibleText().trim());
+  });
+
+  test.done();
+}
 
 // Inputs that open a header or signature and never complete it, repeated or as a long tail
 function hostile_inputs() {
